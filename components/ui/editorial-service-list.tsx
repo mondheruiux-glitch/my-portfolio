@@ -1,7 +1,9 @@
 "use client";
 
 // Adapted from 21st.dev/@ibrandify/components/editorial-service-list
+import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
+import { soft } from "@/components/motion";
 import { Plus } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +18,15 @@ export function EditorialServiceList({ services }: { services: ServiceItem[] }) 
       {services.map((service, i) => {
         const open = expanded === i;
         return (
-          <div key={service.name} className="border-t border-border">
+          <motion.div
+            key={service.name}
+            data-m
+            initial={{ opacity: 0, x: 90 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "0px 0px -6% 0px" }}
+            transition={{ ...soft, delay: Math.min(i, 4) * 0.05 }}
+            className="border-t border-border"
+          >
             <h3>
               <button
                 type="button"
@@ -44,21 +54,30 @@ export function EditorialServiceList({ services }: { services: ServiceItem[] }) 
                 </span>
               </button>
             </h3>
-            <div
-              id={`${id}-panel-${i}`}
-              role="region"
-              aria-labelledby={`${id}-button-${i}`}
-              inert={!open}
-              className={cn(
-                "grid transition-[grid-template-rows,opacity] duration-400 ease-out-expo",
-                open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-              )}
-            >
-              <div className="overflow-hidden">
-                <p className="max-w-[60ch] pb-7 pr-12 leading-relaxed text-muted-foreground">{service.description}</p>
-              </div>
+            <div id={`${id}-panel-${i}`} role="region" aria-labelledby={`${id}-button-${i}`}>
+              <AnimatePresence initial={false}>
+                {open && (
+                  <motion.div
+                    initial={{ height: 0 }}
+                    animate={{ height: "auto" }}
+                    exit={{ height: 0 }}
+                    transition={{ type: "spring", stiffness: 260, damping: 32 }}
+                    className="overflow-hidden"
+                  >
+                    <motion.p
+                      initial={{ y: 26, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 10, opacity: 0 }}
+                      transition={{ ...soft, delay: 0.06 }}
+                      className="max-w-[60ch] pb-7 pr-12 leading-relaxed text-muted-foreground"
+                    >
+                      {service.description}
+                    </motion.p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         );
       })}
     </div>

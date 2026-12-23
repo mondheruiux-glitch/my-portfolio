@@ -1,6 +1,6 @@
 # Mondher Hentati, portfolio
 
-A one-page portfolio where every project is a 3D book. Next.js, Tailwind CSS, exported as a static site.
+A one-page portfolio where every project is a 3D book. Next.js, Tailwind CSS and Motion, exported as a static site.
 
 ## Run it
 
@@ -18,6 +18,7 @@ npm run dev
 | Projects, links, results | `lib/projects.ts` |
 | About, services, tools, testimonials, contact, Calendly link | `lib/content.ts` |
 | Colours and type | the top of `app/globals.css` |
-| Book covers | `scripts/render-covers.mjs`, then `npm run covers` (needs Playwright) |
+| Book covers | `scripts/covers/render.py`, then `npm run covers -- <id>` (first `pip install -r scripts/covers/requirements.txt`) |
+| Motion | shared springs and reveals in `components/motion.tsx`, hero physics in `components/hero.tsx` |
 
 To add a project, add it to `lib/projects.ts` and draw a cover with the same `id`.

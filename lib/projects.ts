@@ -50,8 +50,8 @@ export const projects: Project[] = [
       { label: "Read case study", href: "https://takaful-web-and-get-quote.wasmer.app/case-study/" },
       { label: "Open prototype", href: "https://takaful-web-and-get-quote.wasmer.app/" },
     ],
-    spine: "#009E68",
-    endpaper: "#0A1A14",
+    spine: "#0A7A4F",
+    endpaper: "#F08FA6",
   },
   {
     id: "takaful-dashboard",
@@ -76,8 +76,8 @@ export const projects: Project[] = [
       { label: "Read case study", href: "https://takaful-dashboard.wasmer.app/case-study/" },
       { label: "Open prototype", href: "https://takaful-dashboard.wasmer.app/" },
     ],
-    spine: "#050F0B",
-    endpaper: "#00C685",
+    spine: "#0A271E",
+    endpaper: "#F3A53C",
   },
   {
     id: "ic-streaming",
@@ -102,8 +102,8 @@ export const projects: Project[] = [
       { label: "Read case study", href: "https://ic-streaming.wasmer.app/case-study/" },
       { label: "Open prototype", href: "https://ic-streaming.wasmer.app/" },
     ],
-    spine: "#D9A900",
-    endpaper: "#131015",
+    spine: "#CF9705",
+    endpaper: "#8C2338",
   },
   {
     id: "ic-mobile",
@@ -128,8 +128,8 @@ export const projects: Project[] = [
       { label: "Read case study", href: "https://ic-streaming-mobile-app.wasmer.app/case-study/" },
       { label: "Open prototype", href: "https://ic-streaming-mobile-app.wasmer.app/" },
     ],
-    spine: "#000000",
-    endpaper: "#FFC800",
+    spine: "#251738",
+    endpaper: "#F7B80F",
   },
   {
     id: "rightgive",
@@ -154,8 +154,8 @@ export const projects: Project[] = [
       { label: "Read case study", href: "https://rightgive.wasmer.app/case-study/?v=a43bf8d" },
       { label: "Open prototype", href: "https://rightgive.wasmer.app/" },
     ],
-    spine: "#B4BC3C",
-    endpaper: "#037A44",
+    spine: "#AAB534",
+    endpaper: "#0C7A47",
   },
   {
     id: "nexumus",
@@ -172,8 +172,8 @@ export const projects: Project[] = [
     links: [
       { label: "View on Behance", href: "https://www.behance.net/gallery/164624231/AI-Regulatory-Lobbying-Platform" },
     ],
-    spine: "#10152F",
-    endpaper: "#2F4BFF",
+    spine: "#141E47",
+    endpaper: "#F0A58F",
   },
   {
     id: "mergers-united",
@@ -191,8 +191,8 @@ export const projects: Project[] = [
     ],
     results: [],
     links: [{ label: "View on Behance", href: "https://www.behance.net/gallery/157031511/Mergers-United" }],
-    spine: "#1B2BC4",
-    endpaper: "#FF8A5C",
+    spine: "#1E30A6",
+    endpaper: "#EF7A4C",
   },
   {
     id: "hezli-app",
@@ -210,8 +210,8 @@ export const projects: Project[] = [
     ],
     results: [],
     links: [{ label: "View on Behance", href: "https://www.behance.net/gallery/179002389/Hezli-Mobile-App" }],
-    spine: "#D9AC00",
-    endpaper: "#1D1D2B",
+    spine: "#D6A20C",
+    endpaper: "#2F57C9",
   },
   {
     id: "hezli-dashboard",
@@ -225,8 +225,8 @@ export const projects: Project[] = [
     facts: [{ label: "Work", value: "UX case study, dashboard" }],
     results: [],
     links: [{ label: "View on Behance", href: "https://www.behance.net/gallery/179002325/Hezli-Dashboard" }],
-    spine: "#101019",
-    endpaper: "#FFCF1F",
+    spine: "#18161F",
+    endpaper: "#D5432C",
   },
   {
     id: "hezli-website",
@@ -240,8 +240,8 @@ export const projects: Project[] = [
     facts: [{ label: "Work", value: "UX case study, website" }],
     results: [],
     links: [{ label: "View on Behance", href: "https://www.behance.net/gallery/179001987/Hezli-Website" }],
-    spine: "#D9D2BD",
-    endpaper: "#FFCF1F",
+    spine: "#D8C9A8",
+    endpaper: "#FFC61A",
   },
   {
     id: "sheelni",
@@ -257,8 +257,8 @@ export const projects: Project[] = [
     results: [],
     links: [],
     note: "Only selected screens are shown. The full project is private to the client.",
-    spine: "#C95F0C",
-    endpaper: "#14305A",
+    spine: "#C25E12",
+    endpaper: "#15356A",
   },
   {
     id: "true-gaming",
@@ -277,8 +277,8 @@ export const projects: Project[] = [
     links: [
       { label: "View on Behance", href: "https://www.behance.net/gallery/179001099/True-Gaming-Mobile-App-Case-Study" },
     ],
-    spine: "#AD1B1F",
-    endpaper: "#150C0D",
+    spine: "#AB2620",
+    endpaper: "#F7B80F",
   },
   {
     id: "4wardly",
@@ -295,8 +295,8 @@ export const projects: Project[] = [
     ],
     results: [],
     links: [{ label: "View on Behance", href: "https://www.behance.net/gallery/178394173/4wardly-Case-Study" }],
-    spine: "#1D57C6",
-    endpaper: "#DCE8FF",
+    spine: "#2C66BC",
+    endpaper: "#F6ECD6",
   },
 ];
 

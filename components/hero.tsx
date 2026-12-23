@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { Book } from "@/components/book";
 import { useBooks } from "@/components/book-provider";
-import { ArrowDown } from "@/components/icons";
+import { BookCursor, HeroCopy } from "@/components/hero-copy";
 import { projects } from "@/lib/projects";
 
 /*
@@ -18,7 +18,17 @@ const DAMP: Vec = { x: 17, y: 17, z: 20, rx: 18, ry: 18, rz: 15, s: 21, o: 19, o
 const TILTS = [-16, 12, -8, 15, -13, 9, -18, 11, -6, 17, -12, 7, -10];
 const vec = (s = 0): Vec => ({ x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s, o: 0, open: 0 });
 
-type Body = { el: HTMLElement; shadow: HTMLElement; id: string; seed: number; tilt: number; p: Vec; v: Vec; t: Vec; hot: boolean };
+type Body = {
+  el: HTMLElement;
+  shadow: HTMLElement;
+  id: string;
+  seed: number;
+  tilt: number;
+  p: Vec;
+  v: Vec;
+  t: Vec;
+  hot: boolean;
+};
 
 export function Hero() {
   const stage = useRef<HTMLDivElement>(null);
@@ -64,7 +74,20 @@ export function Hero() {
     let my = 0.5;
     let px = -999;
     let py = -999;
-    let drag: null | { b: Body; id: number; sx: number; sy: number; ox: number; oy: number; lx: number; ly: number; vx: number; vy: number; t: number; moved: boolean } = null;
+    let drag: null | {
+      b: Body;
+      id: number;
+      sx: number;
+      sy: number;
+      ox: number;
+      oy: number;
+      lx: number;
+      ly: number;
+      vx: number;
+      vy: number;
+      t: number;
+      moved: boolean;
+    } = null;
     let turn: null | { id: number; x: number } = null;
     let suppressClick = false;
 
@@ -240,14 +263,31 @@ export function Hero() {
           if (calm || e.button !== 0) return;
           e.stopPropagation();
           const { x, y } = local(e);
-          drag = { b, id: e.pointerId, sx: x, sy: y, ox: b.p.x - x, oy: b.p.y - y, lx: x, ly: y, vx: 0, vy: 0, t: performance.now(), moved: false };
+          drag = {
+            b,
+            id: e.pointerId,
+            sx: x,
+            sy: y,
+            ox: b.p.x - x,
+            oy: b.p.y - y,
+            lx: x,
+            ly: y,
+            vx: 0,
+            vy: 0,
+            t: performance.now(),
+            moved: false,
+          };
         },
         on,
       );
     });
-    root.addEventListener("pointerdown", (e) => {
-      if (!calm && e.button === 0) turn = { id: e.pointerId, x: e.clientX };
-    }, on);
+    root.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (!calm && e.button === 0) turn = { id: e.pointerId, x: e.clientX };
+      },
+      on,
+    );
 
     addEventListener(
       "pointermove",
@@ -341,32 +381,8 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-[52%] z-20 mx-auto w-[min(72vw,820px)] sm:w-[min(88vw,820px)] -translate-y-1/2 text-center">
-        <h1 className="text-[clamp(2.75rem,6.3vw,6.25rem)] font-medium leading-[1.02] tracking-[-0.045em]">
-          Hi, I’m{" "}
-          <button
-            type="button"
-            onClick={() => shuffle.current()}
-            aria-label="Shuffle the books"
-            className="pointer-events-auto mx-[.04em] inline-block h-[.98em] w-[.8em] -rotate-6 overflow-hidden rounded-[.12em] align-[-.18em] shadow-[0_.08em_.2em_rgb(40_30_20/.35)] transition-transform duration-500 ease-spring hover:rotate-3 hover:scale-110 active:scale-95"
-          >
-            <img src="/portrait-face.webp" alt="" width={330} height={405} className="h-full w-full object-cover" />
-          </button>{" "}
-          Mondher, a&nbsp;UX/UI designer.
-        </h1>
-        <p className="mx-auto mt-5 max-w-[44ch] text-[15px] leading-relaxed text-muted-foreground sm:text-lg">
-          I turn concepts into websites, apps and dashboards that feel right for the people who use them.
-        </p>
-        <div className="pointer-events-auto mt-7 inline-flex flex-wrap justify-center gap-2.5">
-          <a href="#contact" className="pill bg-foreground text-background">
-            Let’s work together
-          </a>
-          <a href="#work" className="pill border border-foreground/20 bg-card">
-            See the work
-            <ArrowDown />
-          </a>
-        </div>
-      </div>
+      <HeroCopy onShuffle={() => shuffle.current()} />
+      <BookCursor />
     </section>
   );
 }

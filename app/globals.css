@@ -270,9 +270,7 @@
 }
 .shelf-book .b3d {
   --w: 100cqw;
-  transition:
-    transform 0.6s var(--ease-out-expo),
-    --open 0.6s var(--ease-out-expo);
+  transition: --open 0.6s var(--ease-out-expo);
 }
 .shelf-book::before {
   content: "";
@@ -283,8 +281,7 @@
   filter: blur(16px);
 }
 .shelf-item:is(:hover, :focus-visible) .b3d {
-  --open: 0.1;
-  transform: translateY(-4%) rotateY(-16deg) rotateX(4deg);
+  --open: 0.16;
 }
 
 /* ---------- opened book ---------- */
@@ -355,6 +352,9 @@
     position: sticky;
     top: calc(88px + var(--n) * 10px);
     min-height: min(76vh, 720px);
+    /* Set by scroll: covered panels sink back a little. */
+    scale: var(--sink, 1);
+    transform-origin: 50% 0;
   }
 }
 
@@ -373,23 +373,21 @@
     min-width: 0;
     transition:
       flex-grow 0.6s var(--ease-out-expo),
-      transform 0.5s var(--ease-out-expo);
+      translate 0.5s var(--ease-spring);
   }
   .spine[data-on="true"] {
     flex-grow: 5.2;
-    transform: translateY(-14px);
+    translate: 0 -14px;
   }
   .spine:not([data-on="true"]):hover {
-    transform: translateY(-8px);
+    translate: 0 -10px;
   }
-}
-
-::view-transition-group(*) {
-  animation-duration: 0.45s;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stack-panel {
+    scale: 1;
+  }
   html {
     scroll-behavior: auto;
   }

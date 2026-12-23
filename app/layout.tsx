@@ -22,7 +22,12 @@ export const viewport: Viewport = { themeColor: "#f4f1ea", width: "device-width"
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${tight.variable}`} data-scroll-behavior="smooth">
-      <body>{children}</body>
+      <body>
+        <noscript>
+          <style>{"[data-m]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+        {children}
+      </body>
     </html>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Book } from "@/components/book";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Close } from "@/components/icons";
@@ -44,10 +45,16 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
     if (!el) return;
     const start = flightFrom(el, from);
     setOpened(false);
-    el.animate([{ transform: start, opacity: from ? 1 : 0 }, { transform: "none", opacity: 1 }], {
-      duration: reduced() ? 0 : 720,
-      easing: "cubic-bezier(.22,1.18,.36,1)",
-    });
+    el.animate(
+      [
+        { transform: start, opacity: from ? 1 : 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      {
+        duration: reduced() ? 0 : 720,
+        easing: "cubic-bezier(.22,1.18,.36,1)",
+      },
+    );
     const raf = requestAnimationFrame(() => setShown(true));
     const timer = setTimeout(() => setOpened(true), reduced() ? 0 : 480);
     return () => {
@@ -68,12 +75,18 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
       origin.current?.focus({ preventScroll: true });
     };
     if (!el || reduced()) return done();
-    el.animate([{ transform: "none", opacity: 1 }, { transform: flightFrom(el, from), opacity: from ? 1 : 0 }], {
-      duration: 460,
-      delay: 160,
-      easing: "cubic-bezier(.5,0,.2,1)",
-      fill: "forwards",
-    }).onfinish = done;
+    el.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { transform: flightFrom(el, from), opacity: from ? 1 : 0 },
+      ],
+      {
+        duration: 460,
+        delay: 160,
+        easing: "cubic-bezier(.5,0,.2,1)",
+        fill: "forwards",
+      },
+    ).onfinish = done;
   }, [from, onClose]);
 
   const step = useCallback(
@@ -166,7 +179,10 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
           </dl>
         )}
 
-        <dl className="mt-6 flex flex-wrap gap-x-9 gap-y-3 border-t border-border pt-5 text-sm" style={{ "--i": 4 } as CSSProperties}>
+        <dl
+          className="mt-6 flex flex-wrap gap-x-9 gap-y-3 border-t border-border pt-5 text-sm"
+          style={{ "--i": 4 } as CSSProperties}
+        >
           {project.facts.map((f) => (
             <div key={f.label}>
               <dt className="text-muted-foreground">{f.label}</dt>
@@ -202,7 +218,12 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
         <Close />
       </button>
       <div className="absolute left-5 top-5 z-20 flex gap-2 min-[900px]:bottom-7 min-[900px]:left-1/2 min-[900px]:top-auto min-[900px]:-translate-x-1/2">
-        {([[-1, "Previous project", ArrowLeft], [1, "Next project", ArrowRight]] as const).map(([dir, label, Icon]) => (
+        {(
+          [
+            [-1, "Previous project", ArrowLeft],
+            [1, "Next project", ArrowRight],
+          ] as const
+        ).map(([dir, label, Icon]) => (
           <button
             key={label}
             type="button"
@@ -218,14 +239,44 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
   );
 }
 
+/** Before, a drawn arrow, then the after value lands. */
 export function ResultValue({ before, after, unit }: { before: string; after: string; unit?: string }) {
   return (
-    <>
+    <motion.span
+      className="inline-flex items-center gap-[.22em]"
+      initial="hidden"
+      whileInView="shown"
+      viewport={{ once: true, amount: 0.5 }}
+      transition={{ delayChildren: 0.25 }}
+      variants={{ hidden: {}, shown: {} }}
+    >
       <span className="opacity-70">{before}</span>
-      <span aria-hidden="true"> → </span>
       <span className="sr-only"> to </span>
-      {after}
-      {unit}
-    </>
+      <svg
+        viewBox="0 0 24 16"
+        className="h-[.42em] w-[.68em]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <motion.path
+          d="M2 8.4C8 7.4 15 7.8 21.6 8M15.4 2.2L22 8l-6.2 6"
+          variants={{ hidden: { pathLength: 0, opacity: 0 }, shown: { pathLength: 1, opacity: 1 } }}
+          transition={{ duration: 0.55, ease: [0.65, 0, 0.2, 1], opacity: { duration: 0.01 } }}
+        />
+      </svg>
+      <motion.span
+        data-m
+        className="inline-block origin-bottom-left"
+        variants={{ hidden: { opacity: 0, scale: 0.3, rotate: -14 }, shown: { opacity: 1, scale: 1, rotate: 0 } }}
+        transition={{ type: "spring", stiffness: 320, damping: 14, delay: 0.6 }}
+      >
+        {after}
+        {unit}
+      </motion.span>
+    </motion.span>
   );
 }
