@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description,
   // Shared links need the full address of the preview image.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://mondher-portfolio.wasmer.app"),
-  openGraph: { title: "Mondher Hentati, Senior UX/UI & Product Designer", description, type: "website", images: ["/og.jpg"] },
+  openGraph: { title: "Mondher Hentati, Senior UX/UI & Product Designer", description, type: "website", images: [`/og.jpg?v=${process.env.NEXT_PUBLIC_ART_VERSION}`] },
   twitter: { card: "summary_large_image" },
 };
 

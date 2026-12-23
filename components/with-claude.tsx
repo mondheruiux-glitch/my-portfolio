@@ -28,8 +28,8 @@ export function WithClaude() {
         </div>
         <Settle rotate={4} y={90} className="lg:self-center">
           <img
-            src="/with-claude.webp"
-            alt="Paper collage: a designer’s hand with a pencil and an orange paper hand build a web page together"
+            src={`/with-claude.webp?v=${process.env.NEXT_PUBLIC_ART_VERSION}`}
+            alt="Painting: a designer’s hand draws a web page with a pencil while an orange painted hand sets a block in place"
             width={720}
             height={955}
             loading="lazy"

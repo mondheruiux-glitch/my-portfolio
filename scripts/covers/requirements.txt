@@ -1,6 +1,4 @@
-fonttools
 brotli
+fonttools
 numpy
 pillow
-scipy
-shapely
