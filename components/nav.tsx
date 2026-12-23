@@ -10,7 +10,7 @@ const items = [
   ["work", "Work"],
   ["about", "About"],
   ["services", "Services"],
-  ["stack", "Stack"],
+  ["stack", "Tools"],
   ["contact", "Contact"],
 ] as const;
 

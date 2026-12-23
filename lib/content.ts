@@ -76,18 +76,12 @@ export const services = [
 
 /** Spine colours are chosen so the text on them passes WCAG AA. */
 export const stack = [
+  { name: "Figma", logo: "figma.svg", bg: "#1E1E1E", fg: "#FFFFFF", text: "Where most of my work happens: user flows, wireframes, design systems and clickable prototypes, shared with the team in one file." },
   { name: "Claude Code", logo: "claude-code.svg", bg: "#D97757", fg: "#141414", text: "My AI partner. I make the design decisions, and Claude helps me turn them into working websites and apps, faster." },
-  { name: "Framer", logo: "framer.svg", bg: "#0B5CFF", fg: "#FFFFFF", text: "Framer revolutionizes my web design workflow. It’s a visual playground where I can craft interactive websites without getting bogged down in complex code." },
-  { name: "Figma", logo: "figma.svg", bg: "#1E1E1E", fg: "#FFFFFF", text: "My collaborative design platform of choice. I work with team members and clients in one file, with real-time feedback and quick iterations." },
-  { name: "Notion", logo: "notion.svg", bg: "#FFFFFF", fg: "#141414", text: "Keeps my projects organized. Project management, task tracking and documentation, from design notes to timelines, in one place." },
-  { name: "Photoshop", logo: "photoshop.svg", bg: "#CFE6FF", fg: "#0B2540", text: "For refining visuals, editing images and creating custom design elements. Perfect for polishing mockups and adding artistic detail." },
-  { name: "Midjourney", logo: "midjourney.svg", bg: "#E4DCC8", fg: "#141414", text: "Helps me explore visual ideas, build moodboards and test design directions quickly." },
-  { name: "Slack", logo: "slack.svg", bg: "#4A154B", fg: "#FFFFFF", text: "The cornerstone of my collaborative workflow, where teams exchange ideas, share files and give feedback in real time." },
-  { name: "ChatGPT", logo: "chatgpt.svg", bg: "#D5EBE3", fg: "#0E3B2E", text: "My assistant for content ideas, copywriting and problem-solving." },
-  { name: "Creative Cloud", logo: "creative-cloud.svg", bg: "#FFD9D3", fg: "#5A0B0B", text: "The backbone of my design workflow. I move between Photoshop and Illustrator while everything stays synced and ready for the next iteration." },
-  { name: "Discord", logo: "discord.svg", bg: "#DDE0FF", fg: "#1D2370", text: "Where I connect with design communities, share work and keep up with tools like Midjourney." },
-  { name: "Google AI", logo: "google-ai.svg", bg: "#F9D66B", fg: "#141414", text: "Where I explore new research, experiment with powerful models and bring smart solutions into my projects." },
-  { name: "Antigravity", logo: "antigravity.webp", bg: "#141414", fg: "#FFFFFF", text: "Where I experiment with bold concepts, prototype quickly and turn ideas into immersive digital experiences." },
+  { name: "Framer", logo: "framer.svg", bg: "#0B5CFF", fg: "#FFFFFF", text: "For interactive websites. I design the page and publish it from the same place, without getting stuck in code." },
+  { name: "Photoshop & Illustrator", logo: "creative-cloud.svg", bg: "#FFD9D3", fg: "#5A0B0B", text: "For editing photos, polishing mockups and drawing icons and custom graphics." },
+  { name: "Midjourney", logo: "midjourney.svg", bg: "#E4DCC8", fg: "#141414", text: "For moodboards. I test several visual directions early, before I choose one." },
+  { name: "Notion", logo: "notion.svg", bg: "#FFFFFF", fg: "#141414", text: "For research notes, project plans and design documentation, so everyone finds the same answer." },
 ];
 
 export const testimonials = [

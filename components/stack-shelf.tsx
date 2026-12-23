@@ -15,11 +15,11 @@ export function StackShelf() {
   return (
     <section id="stack" data-nav="stack" className="wrap pt-28 sm:pt-40" aria-labelledby="stack-title">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-        <Words id="stack-title" className="section-title" text="My stack" />
-        <p className="max-w-[34ch] text-muted-foreground">Pick a book to see how I use each tool.</p>
+        <Words id="stack-title" className="section-title" text="My tools" />
+        <p className="max-w-[42ch] text-muted-foreground">The six tools behind my work, from the first idea to the live site. Pick a book to see how I use each one.</p>
       </div>
 
-      <ul ref={shelf} className="mt-14 flex flex-col gap-1 lg:h-[440px] lg:flex-row lg:items-end lg:gap-1.5">
+      <ul ref={shelf} className="spine-shelf mt-14 flex flex-col gap-1 lg:h-[440px] lg:flex-row lg:items-end lg:gap-1.5">
         {stack.map((tool, i) => {
           const active = on === i;
           return (
@@ -45,11 +45,11 @@ export function StackShelf() {
                 aria-controls={`tool-${i}`}
                 onClick={() => setOn(i)}
                 className={cn(
-                  "flex h-14 w-full items-center gap-4 px-4 text-left -outline-offset-4 outline-current lg:h-[var(--spine)] lg:flex-col-reverse lg:px-0 lg:py-5",
+                  "flex h-14 w-full items-center gap-4 px-4 text-left -outline-offset-4 outline-current lg:h-[var(--spine)] lg:flex-col-reverse lg:px-0 lg:pb-9 lg:pt-5",
                   active && "lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-20",
                 )}
                 style={
-                  { "--spine": `${[416, 400, 372, 424, 384, 410, 364, 396, 420, 376, 404, 388][i]}px` } as React.CSSProperties
+                  { "--spine": `${[424, 408, 380, 432, 392, 416][i]}px` } as React.CSSProperties
                 }
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white lg:size-10">
@@ -62,15 +62,15 @@ export function StackShelf() {
               <div
                 id={`tool-${i}`}
                 inert={!active}
-                className={cn("min-h-0 overflow-hidden", active ? "lg:h-[424px]" : "lg:hidden")}
+                className={cn("min-h-0 overflow-hidden", active ? "lg:h-[440px]" : "lg:hidden")}
               >
                 <div
                   className={cn(
-                    "transition-opacity duration-500 lg:flex lg:h-full lg:w-[280px] lg:items-end xl:w-[350px] lg:pl-[84px] lg:pr-5 xl:pl-24",
+                    "transition-opacity duration-500 lg:flex lg:h-full lg:w-[360px] lg:items-end lg:pb-3 lg:pl-[84px] lg:pr-5 xl:w-[480px] xl:pl-24",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 >
-                  <p className="px-4 pb-6 pt-1 text-[17px] leading-relaxed lg:px-0">{tool.text}</p>
+                  <p className="px-4 pb-6 pt-1 text-[17px] leading-relaxed lg:px-0 xl:text-xl xl:leading-relaxed">{tool.text}</p>
                 </div>
               </div>
             </motion.li>

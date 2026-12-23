@@ -11,7 +11,7 @@ const nav = [
   ["Work", "#work"],
   ["About", "#about"],
   ["Services", "#services"],
-  ["Stack", "#stack"],
+  ["Tools", "#stack"],
 ];
 
 export function Contact() {
