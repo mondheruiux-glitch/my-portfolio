@@ -29,7 +29,7 @@ export function HeroCopy({ onShuffle }: { onShuffle: () => void }) {
   });
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-[52%] z-20 mx-auto w-[min(72vw,820px)] -translate-y-1/2 text-center sm:w-[min(88vw,820px)]">
+    <div className="pointer-events-none absolute inset-x-0 top-[52%] z-20 mx-auto w-[min(72vw,980px)] -translate-y-1/2 text-center sm:w-[min(88vw,980px)]">
       <motion.div style={{ y, opacity }}>
         <motion.h1
           initial="hidden"
@@ -54,8 +54,9 @@ export function HeroCopy({ onShuffle }: { onShuffle: () => void }) {
           </motion.button>{" "}
           <Word>Mondher,</Word>{" "}
           <span className="whitespace-nowrap">
-            <Word>a</Word> <Word>UX/UI</Word>
+            <Word>a</Word> <Word>senior</Word>
           </span>{" "}
+          <Word>UX/UI</Word>{" "}
           <span className="relative isolate inline-block">
             <Word>designer.</Word>
             <CrayonUnderline delay={1.15} />

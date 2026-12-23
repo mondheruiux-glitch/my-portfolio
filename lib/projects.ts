@@ -100,7 +100,7 @@ export const projects: Project[] = [
     ],
     results: [
       { title: "Prayer times right away", text: "You see them as soon as you arrive. The old site asked for your location first." },
-      { title: "Quicker sign-up", text: "You fill in 3 fields instead of 5." },
+      { title: "Quicker sign-up", text: "There is less to fill in before you can start." },
     ],
     links: [
       { label: "Read case study", href: "https://ic-streaming.wasmer.app/case-study/" },

@@ -2,14 +2,15 @@ export const site = {
   name: "Mondher Hentati",
   email: "mondheruiux@gmail.com",
   phone: "+216 21 062 000",
-  linkedin: "https://www.linkedin.com/in/mondher-hentati-416741248/",
-  cv: "https://docs.google.com/document/d/1eN3zRXoq6qSvg2sDPqnA57DwFedpIRr6-bdpGiGu_v4/edit?usp=sharing",
+  linkedin: "https://www.linkedin.com/in/mondher-hentati/",
+  /** Exported from the Google Doc 1eN3zRXoq6qSvg2sDPqnA57DwFedpIRr6-bdpGiGu_v4. Export it again after editing the doc. */
+  cv: "/Mondher-Hentati-CV.pdf",
   /** Paste the full Calendly event link here to show a "Book a call" button. */
   calendly: null as string | null,
 };
 
 export const about = [
-  "Hello! I’m Mondher Hentati, a UX/UI designer driven by a passion for intuitive experiences and captivating visuals. I thrive in the world of digital design, where storytelling meets strategy and aesthetics meet function.",
+  "Hello! I’m Mondher Hentati, a senior UX/UI and product designer driven by a passion for intuitive experiences and captivating visuals. I thrive in the world of digital design, where storytelling meets strategy and aesthetics meet function.",
   "My journey into design started with a love for visual creativity and evolved into a dedication to solving real user problems through thoughtful design. I approach every project with empathy and precision, seeking not only to make things look good but to feel right for the people who use them.",
   "Whether it’s wireframing a new product in Figma, crafting sleek interfaces in Framer, building working prototypes with Claude Code, or adding that final polish in Photoshop, I bring a blend of artistry and purpose to everything I create. My goal is to design not just for users, but with them in mind.",
 ];
@@ -17,7 +18,7 @@ export const about = [
 /** How AI fits into the work. Keep "who decides" and "what Claude does" clearly apart. */
 export const withClaude = {
   intro:
-    "I use Claude Code, an AI tool by Anthropic, to improve my workflow. It speeds up the building, so I have more time for the design and the people who will use it.",
+    "I use Claude Code, an AI tool by Anthropic, to improve my workflow. It speeds up the building, so I have more time for the design and the people who will use it. I follow the progress of AI closely and keep learning, because I believe it is the future of design.",
   steps: [
     { name: "I research and design", text: "I study the problem, plan how everything should work and create the look. These decisions are mine." },
     { name: "Claude helps me build", text: "It helps me turn the design into a working website or app, so you can click through real screens early." },

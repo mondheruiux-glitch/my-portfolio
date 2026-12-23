@@ -6,14 +6,14 @@ const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", weight: 
 const tight = localFont({ src: "./fonts/inter-tight-latin-wght-normal.woff2", weight: "100 900", variable: "--font-tight" });
 
 const description =
-  "UX/UI designer. Websites, mobile apps and dashboards, designed around the people who use them and built faster with Claude AI. See 13 projects and live prototypes.";
+  "Senior UX/UI and product designer. Websites, mobile apps and dashboards, designed around the people who use them and built faster with Claude AI. See 13 projects and live prototypes.";
 
 export const metadata: Metadata = {
-  title: "Mondher Hentati, UX/UI designer",
+  title: "Mondher Hentati, Senior UX/UI & Product Designer",
   description,
   // Set NEXT_PUBLIC_SITE_URL at build time so shared links show the preview image.
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  openGraph: { title: "Mondher Hentati, UX/UI designer", description, type: "website", images: ["/og.jpg"] },
+  openGraph: { title: "Mondher Hentati, Senior UX/UI & Product Designer", description, type: "website", images: ["/og.jpg"] },
   twitter: { card: "summary_large_image" },
 };
 
