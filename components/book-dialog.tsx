@@ -1,9 +1,9 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Book } from "@/components/book";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Close } from "@/components/icons";
+import { Improvement } from "@/components/improvement";
 import { projects } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
@@ -167,16 +167,14 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
         </p>
 
         {project.results.length > 0 && (
-          <dl className="mt-7 grid grid-cols-2 gap-6 border-t border-border pt-5" style={{ "--i": 3 } as CSSProperties}>
-            {project.results.map((r) => (
-              <div key={r.label} className="flex flex-col-reverse justify-end gap-1.5">
-                <dt className="text-sm leading-snug text-muted-foreground">{r.label}</dt>
-                <dd className="font-display text-3xl font-semibold tracking-[-0.03em]">
-                  <ResultValue {...r} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-7 border-t border-border pt-5" style={{ "--i": 3 } as CSSProperties}>
+            <p className="text-sm text-muted-foreground">What I improved</p>
+            <ul className="mt-3.5 grid gap-5 sm:grid-cols-2 sm:gap-6">
+              {project.results.map((r, i) => (
+                <Improvement key={r.title} {...r} delay={0.5 + i * 0.2} />
+              ))}
+            </ul>
+          </div>
         )}
 
         <dl
@@ -236,47 +234,5 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
         ))}
       </div>
     </dialog>
-  );
-}
-
-/** Before, a drawn arrow, then the after value lands. */
-export function ResultValue({ before, after, unit }: { before: string; after: string; unit?: string }) {
-  return (
-    <motion.span
-      className="inline-flex items-center gap-[.22em]"
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, amount: 0.5 }}
-      transition={{ delayChildren: 0.25 }}
-      variants={{ hidden: {}, shown: {} }}
-    >
-      <span className="opacity-70">{before}</span>
-      <span className="sr-only"> to </span>
-      <svg
-        viewBox="0 0 24 16"
-        className="h-[.42em] w-[.68em]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <motion.path
-          d="M2 8.4C8 7.4 15 7.8 21.6 8M15.4 2.2L22 8l-6.2 6"
-          variants={{ hidden: { pathLength: 0, opacity: 0 }, shown: { pathLength: 1, opacity: 1 } }}
-          transition={{ duration: 0.55, ease: [0.65, 0, 0.2, 1], opacity: { duration: 0.01 } }}
-        />
-      </svg>
-      <motion.span
-        data-m
-        className="inline-block origin-bottom-left"
-        variants={{ hidden: { opacity: 0, scale: 0.3, rotate: -14 }, shown: { opacity: 1, scale: 1, rotate: 0 } }}
-        transition={{ type: "spring", stiffness: 320, damping: 14, delay: 0.6 }}
-      >
-        {after}
-        {unit}
-      </motion.span>
-    </motion.span>
   );
 }

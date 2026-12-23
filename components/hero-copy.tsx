@@ -65,7 +65,8 @@ export function HeroCopy({ onShuffle }: { onShuffle: () => void }) {
           {...late(0.75)}
           className="mx-auto mt-6 max-w-[44ch] text-[15px] leading-relaxed text-muted-foreground sm:text-lg"
         >
-          I turn concepts into websites, apps and dashboards that feel right for the people who use them.
+          I design websites, apps and dashboards that feel right for the people who use them, and I use Claude AI to build them
+          faster.
         </motion.p>
         <motion.div {...late(0.9)} className="pointer-events-auto mt-7 inline-flex flex-wrap justify-center gap-2.5">
           <Magnet>

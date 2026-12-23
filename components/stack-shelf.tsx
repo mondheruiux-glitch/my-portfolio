@@ -16,7 +16,7 @@ export function StackShelf() {
     <section id="stack" data-nav="stack" className="wrap pt-28 sm:pt-40" aria-labelledby="stack-title">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <Words id="stack-title" className="section-title" text="My stack" />
-        <p className="max-w-[34ch] text-muted-foreground">Pull a book off the shelf to see how I use each tool.</p>
+        <p className="max-w-[34ch] text-muted-foreground">Pick a book to see how I use each tool.</p>
       </div>
 
       <ul ref={shelf} className="mt-14 flex flex-col gap-1 lg:h-[440px] lg:flex-row lg:items-end lg:gap-1.5">
@@ -48,7 +48,9 @@ export function StackShelf() {
                   "flex h-14 w-full items-center gap-4 px-4 text-left -outline-offset-4 outline-current lg:h-[var(--spine)] lg:flex-col-reverse lg:px-0 lg:py-5",
                   active && "lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-20",
                 )}
-                style={{ "--spine": `${[400, 372, 424, 384, 410, 364, 396, 420, 376, 404, 388][i]}px` } as React.CSSProperties}
+                style={
+                  { "--spine": `${[416, 400, 372, 424, 384, 410, 364, 396, 420, 376, 404, 388][i]}px` } as React.CSSProperties
+                }
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white lg:size-10">
                   <img src={`/stack/${tool.logo}`} alt="" className="size-5 object-contain lg:size-6" loading="lazy" />
@@ -64,7 +66,7 @@ export function StackShelf() {
               >
                 <div
                   className={cn(
-                    "transition-opacity duration-500 lg:flex lg:h-full lg:w-[360px] lg:items-end lg:pl-24 lg:pr-6",
+                    "transition-opacity duration-500 lg:flex lg:h-full lg:w-[280px] lg:items-end xl:w-[350px] lg:pl-[84px] lg:pr-5 xl:pl-24",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 >

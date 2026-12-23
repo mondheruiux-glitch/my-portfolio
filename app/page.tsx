@@ -3,6 +3,7 @@ import { AllWork } from "@/components/all-work";
 import { BookProvider } from "@/components/book-provider";
 import { Contact } from "@/components/contact";
 import { FeaturedWork } from "@/components/featured-work";
+import { WithClaude } from "@/components/with-claude";
 import { Hero } from "@/components/hero";
 import { MotionRoot } from "@/components/motion";
 import { Nav } from "@/components/nav";
@@ -26,6 +27,7 @@ export default function Home() {
           <FeaturedWork />
           <AllWork />
           <About />
+          <WithClaude />
           <Services />
           <StackShelf />
           <Testimonials />

@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { useRef } from "react";
-import { ResultValue } from "@/components/book-dialog";
+import { Improvement } from "@/components/improvement";
 import { ArrowUpRight } from "@/components/icons";
 import { soft, Words } from "@/components/motion";
 import { projects } from "@/lib/projects";
@@ -53,7 +53,7 @@ const panels: Panel[] = [
   },
   {
     id: "takaful-dashboard",
-    headline: "A staff dashboard that opens on the work, not the metrics",
+    headline: "A dashboard that shows staff what to do next",
     bg: "#0A1A14",
     fg: "#F2FBF7",
     button: "#00C685",
@@ -82,7 +82,8 @@ export function FeaturedWork() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-x-10 gap-y-4 sm:mb-14">
           <Words className="section-title" text="Five new projects, live now" />
           <p className="max-w-[38ch] text-muted-foreground">
-            I researched, designed and built each one. Every project has a full case study and a prototype you can use.
+            I researched and designed each one, and built it with the help of Claude AI. Open the case study for the full story,
+            or try the prototype.
           </p>
         </div>
         <div ref={list} className="flex flex-col gap-5">
@@ -113,16 +114,14 @@ function FeaturedPanel({ panel, n, progress }: { panel: Panel; n: number; progre
           text={panel.headline}
           className="mt-4 text-[clamp(1.875rem,3.1vw,3rem)] font-medium leading-[1.04] tracking-[-0.035em]"
         />
-        <dl className="mt-8 grid grid-cols-2 gap-6 lg:mt-auto lg:pt-10">
-          {project.results.map((r) => (
-            <div key={r.label} className="flex flex-col-reverse justify-end gap-1.5">
-              <dt className="max-w-[26ch] text-sm leading-snug">{r.label}</dt>
-              <dd className="whitespace-nowrap font-display text-[clamp(1.75rem,3vw,2.75rem)] font-semibold leading-none tracking-[-0.04em]">
-                <ResultValue {...r} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-8 lg:mt-auto lg:pt-10">
+          <p className="text-sm">What I improved</p>
+          <ul className="mt-4 grid gap-5 sm:max-lg:grid-cols-2 xl:grid-cols-2 xl:gap-6">
+            {project.results.map((r, i) => (
+              <Improvement key={r.title} {...r} delay={0.2 + i * 0.25} />
+            ))}
+          </ul>
+        </div>
         <div className="mt-8 flex flex-wrap gap-2.5">
           {project.links.map((l, i) => (
             <a

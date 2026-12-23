@@ -1,6 +1,7 @@
 export type Category = "Web" | "Mobile" | "Dashboard";
 
-export type Result = { before: string; after: string; unit?: string; label: string };
+/** One improvement in everyday words: what it is, and what it means for people. */
+export type Result = { title: string; text: string };
 
 export type Project = {
   id: string;
@@ -33,18 +34,19 @@ export const projects: Project[] = [
     kind: "Website, quote and member portal",
     categories: ["Web"],
     summary:
-      "A UK home protection service built on takaful, where members pay into one pool and claims are paid from it. The design job was to make that idea, and every number in it, clear.",
-    page: "From “show members everything” to “tell members what it means for them”.",
+      "A UK home cover service where members share one pool of money, and claims are paid from it. I made that idea simple to understand.",
+    page: "Home cover that is easy to understand.",
     image: "/work/takaful-web-desktop.webp",
     imageShape: "wide",
     facts: [
       { label: "Role", value: solo },
+      { label: "Made with", value: "Next.js, with AI help" },
       { label: "Year", value: "2026" },
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { before: "2", after: "0", label: "charts before a member learns what the pool is" },
-      { before: "4", after: "3", label: "headline figures on the member pool page" },
+      { title: "Simple words first", text: "Members read how the shared money pool works before they see any charts." },
+      { title: "The right price", text: "A shared payment link now shows the same price as the quote." },
     ],
     links: [
       { label: "Read case study", href: "https://takaful-web-and-get-quote.wasmer.app/case-study/" },
@@ -60,17 +62,18 @@ export const projects: Project[] = [
     categories: ["Dashboard"],
     summary:
       "Four roles run a UK home cover service. I redesigned their dashboards so a claim moves from review to payment without getting lost.",
-    page: "From “show each role its numbers” to “show each role its next decision”.",
+    page: "Everyone sees what to do next.",
     image: "/work/takaful-dashboard-desktop.webp",
     imageShape: "wide",
     facts: [
       { label: "Role", value: solo },
+      { label: "Made with", value: "Next.js, Claude Code" },
       { label: "Year", value: "2026" },
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { before: "2.2", after: "8.4", unit: ":1", label: "text contrast on the main green button" },
-      { before: "3", after: "1", label: "overdue claims shown to the handler, now only his own" },
+      { title: "Only your own work", text: "Claim handlers see the claims waiting for them, not everyone’s." },
+      { title: "Safer big payments", text: "Payouts over £10,000 now need two different people." },
     ],
     links: [
       { label: "Read case study", href: "https://takaful-dashboard.wasmer.app/case-study/" },
@@ -86,17 +89,18 @@ export const projects: Project[] = [
     categories: ["Web"],
     summary:
       "A redesign of a Muslim broadcaster’s streaming site, so what a viewer came for is visible before they have to hunt for it.",
-    page: "From “make it look better” to “put what people came for in plain view”.",
+    page: "Watch, pray and give, all easy to find.",
     image: "/work/ic-streaming-desktop.webp",
     imageShape: "wide",
     facts: [
       { label: "Role", value: solo },
+      { label: "Made with", value: "Figma, Claude Code" },
       { label: "Year", value: "2026" },
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { before: "0", after: "6", label: "prayer and sunrise times shown before any question" },
-      { before: "5", after: "3", label: "fields to create an account" },
+      { title: "Prayer times right away", text: "You see them as soon as you arrive. The old site asked for your location first." },
+      { title: "Quicker sign-up", text: "You fill in 3 fields instead of 5." },
     ],
     links: [
       { label: "Read case study", href: "https://ic-streaming.wasmer.app/case-study/" },
@@ -112,17 +116,18 @@ export const projects: Project[] = [
     categories: ["Mobile"],
     summary:
       "A mobile app for a Muslim broadcaster, so what a viewer came for is on screen before they have to hunt for it.",
-    page: "From “shrink the website” to “put what people came for under their thumb”.",
+    page: "Everything you need, close to your thumb.",
     image: "/work/ic-mobile-phone-2.webp",
     imageShape: "phone",
     facts: [
       { label: "Role", value: solo },
+      { label: "Made with", value: "Claude Code" },
       { label: "Year", value: "2026" },
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { before: "0", after: "6", label: "prayer and sunrise times shown before any question" },
-      { before: "2", after: "0", label: "buttons on Home with no name for screen readers" },
+      { title: "Prayer times right away", text: "The next prayer is at the top of the home screen." },
+      { title: "Easier for blind users", text: "Screen readers can now read out every button on the home screen." },
     ],
     links: [
       { label: "Read case study", href: "https://ic-streaming-mobile-app.wasmer.app/case-study/" },
@@ -138,17 +143,18 @@ export const projects: Project[] = [
     categories: ["Web"],
     summary:
       "A redesign of a UK platform for Muslim giving, so a donor always knows what they are giving, to whom and what happens next.",
-    page: "From “make it look better” to “make every number and every next step believable”.",
+    page: "Give, and know exactly what you pay.",
     image: "/work/rightgive-desktop.webp",
     imageShape: "wide",
     facts: [
       { label: "Role", value: solo },
+      { label: "Made with", value: "Figma, Claude Code" },
       { label: "Year", value: "2026" },
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { before: "1", after: "0", label: "account pop-ups between a donor and payment" },
-      { before: "3.1", after: "5.4", unit: ":1", label: "main button text contrast, now passing WCAG AA" },
+      { title: "No account needed", text: "Donors can pay without a sign-up pop-up getting in the way." },
+      { title: "The full cost is clear", text: "The tip and the card fee are shown before you pay." },
     ],
     links: [
       { label: "Read case study", href: "https://rightgive.wasmer.app/case-study/?v=a43bf8d" },

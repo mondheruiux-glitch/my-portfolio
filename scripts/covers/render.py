@@ -301,6 +301,30 @@ def forwardly():
     return s
 
 
+def with_claude():
+    """Section picture: my hand and an orange paper hand build one page together."""
+    s = Sheet("#20483d", 53, 28)
+    s.piece(affinity.rotate(box(96, 214, 624, 700), -2), CREAM, lift=1.7)
+    s.piece(affinity.rotate(box(96, 214, 624, 268), -2, origin=(360, 457)), INK, lift=0.5)
+    for i, c in enumerate(("#e2512f", "#f7b80f", "#19c98a")):
+        s.piece(ellipse(124 + i * 34, 250 - i * 1.2, 11), c, lift=0.3)
+    s.piece(affinity.rotate(box(134, 306, 372, 344), -2), "#e2512f", lift=0.5)
+    for i, w in enumerate((226, 196, 214)):
+        s.crayon([(138, 380 + i * 28), (138 + w, 372 + i * 28)], "#6d6a5c", 8, 0.8)
+    s.piece(affinity.rotate(box(150, 512, 330, 652), -3), "#f7b80f", lift=0.6)
+    s.piece(blob([(150, 610), (200, 560), (250, 596), (290, 566), (330, 604), (330, 650), (156, 654)]), "#3d8a55", lift=0.5)
+    # The block being set in place, and the pencil that drew its outline.
+    s.crayon([(404, 318), (582, 310), (592, 474), (412, 482), (404, 318)], "#2f57c9", 6, 0.9, curve=False)
+    s.piece(affinity.rotate(box(416, 332, 578, 466), 6), "#2f57c9", lift=1.6)
+    s.piece(ellipse(500, 398, 34), "#f0a58f", lift=0.5)
+    H.draw(s, H.pinch(), "#ee7a3f", INK, ink="#7a2a1c", nail="#ffd9bd", x=566, y=350, rot=28, s=1.02)
+    s.piece(limb([(330, 640), (420, 800)], 13, 13, False), "#f4c542", lift=1.2)
+    s.piece(Polygon([(318, 647), (342, 633), (316, 610)]), "#eab98d", lift=0.4)
+    s.rub(ellipse(320, 617, 6), INK, 1.2)
+    H.draw(s, H.pinch(), TAN, "#2f57c9", x=372, y=726, rot=-150, s=1.02, stripes="#a9c4ff")
+    return s
+
+
 COVERS = {
     "takaful-web": takaful_web, "takaful-dashboard": takaful_dashboard, "ic-streaming": ic_streaming, "ic-mobile": ic_mobile,
     "rightgive": rightgive, "nexumus": nexumus, "mergers-united": mergers_united, "hezli-app": hezli_app,
@@ -309,12 +333,15 @@ COVERS = {
 
 
 def render(name):
+    if name == "with-claude":
+        with_claude().save(ROOT / "public/with-claude.webp")
+        return name
     COVERS[name]().save(ROOT / f"public/covers/{name}.webp")
     return name
 
 
 if __name__ == "__main__":
-    names = sys.argv[1:] or list(COVERS)
+    names = sys.argv[1:] or [*COVERS, "with-claude"]
     with Pool(4) as pool:
         for n in pool.imap_unordered(render, names):
             print(n)

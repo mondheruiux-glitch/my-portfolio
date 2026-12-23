@@ -11,14 +11,25 @@ export const site = {
 export const about = [
   "Hello! I’m Mondher Hentati, a UX/UI designer driven by a passion for intuitive experiences and captivating visuals. I thrive in the world of digital design, where storytelling meets strategy and aesthetics meet function.",
   "My journey into design started with a love for visual creativity and evolved into a dedication to solving real user problems through thoughtful design. I approach every project with empathy and precision, seeking not only to make things look good but to feel right for the people who use them.",
-  "Whether it’s wireframing a new product in Figma, crafting sleek interfaces in Framer, or adding that final polish in Photoshop, I bring a blend of artistry and purpose to everything I create. My goal is to design not just for users, but with them in mind.",
+  "Whether it’s wireframing a new product in Figma, crafting sleek interfaces in Framer, building working prototypes with Claude Code, or adding that final polish in Photoshop, I bring a blend of artistry and purpose to everything I create. My goal is to design not just for users, but with them in mind.",
 ];
+
+/** How AI fits into the work. Keep "who decides" and "what Claude does" clearly apart. */
+export const withClaude = {
+  intro:
+    "I use Claude Code, an AI tool by Anthropic, to improve my workflow. It speeds up the building, so I have more time for the design and the people who will use it.",
+  steps: [
+    { name: "I research and design", text: "I study the problem, plan how everything should work and create the look. These decisions are mine." },
+    { name: "Claude helps me build", text: "It helps me turn the design into a working website or app, so you can click through real screens early." },
+    { name: "I test and improve", text: "I check it on phone and desktop, fix what is unclear and polish the details." },
+  ],
+};
 
 export const services = [
   {
     name: "Website design and development",
     description:
-      "Beautiful, user-friendly websites that guide visitors towards an action, whether that is buying, signing up or getting in touch. It starts with understanding your audience, then clear navigation and clear calls to action.",
+      "Beautiful, user-friendly websites that guide visitors towards an action, whether that is buying, signing up or getting in touch. It starts with understanding your audience, then clear navigation and clear calls to action. I use Claude AI to build it faster.",
   },
   {
     name: "Landing page design",
@@ -33,7 +44,7 @@ export const services = [
   {
     name: "Website prototyping",
     description:
-      "See your website working before development begins. I build interactive prototypes in tools like Framer, so you can test the flow and gather feedback before any code is written.",
+      "See your website working before development begins. I build interactive prototypes with Framer and Claude Code, so you can test the flow and gather feedback before any code is written.",
   },
   {
     name: "Responsive design",
@@ -64,6 +75,7 @@ export const services = [
 
 /** Spine colours are chosen so the text on them passes WCAG AA. */
 export const stack = [
+  { name: "Claude Code", logo: "claude-code.svg", bg: "#D97757", fg: "#141414", text: "My AI partner. I make the design decisions, and Claude helps me turn them into working websites and apps, faster." },
   { name: "Framer", logo: "framer.svg", bg: "#0B5CFF", fg: "#FFFFFF", text: "Framer revolutionizes my web design workflow. It’s a visual playground where I can craft interactive websites without getting bogged down in complex code." },
   { name: "Figma", logo: "figma.svg", bg: "#1E1E1E", fg: "#FFFFFF", text: "My collaborative design platform of choice. I work with team members and clients in one file, with real-time feedback and quick iterations." },
   { name: "Notion", logo: "notion.svg", bg: "#FFFFFF", fg: "#141414", text: "Keeps my projects organized. Project management, task tracking and documentation, from design notes to timelines, in one place." },
