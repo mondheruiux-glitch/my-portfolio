@@ -152,7 +152,8 @@ export function Hero() {
       const { p } = b;
       const o = Math.max(0, Math.min(1, p.o));
       const up = Math.max(0, p.z) / 120;
-      b.el.style.transform = `translate3d(${p.x - bw / 2}px,${p.y - bh / 2}px,${p.z}px) rotateZ(${p.rz}deg) rotateX(${p.rx}deg) rotateY(${p.ry}deg) scale(${p.s})`;
+      // Perspective per book: sharing one on the stage makes Chrome blank covers at the left and top edges.
+      b.el.style.transform = `translate(${p.x - bw / 2}px,${p.y - bh / 2}px) perspective(1900px) translateZ(${p.z}px) rotateZ(${p.rz}deg) rotateX(${p.rx}deg) rotateY(${p.ry}deg) scale(${p.s})`;
       b.el.style.opacity = String(o);
       b.el.style.zIndex = String(z);
       b.el.style.setProperty("--open", Math.max(0, p.open).toFixed(4));
@@ -298,8 +299,6 @@ export function Hero() {
     addEventListener(
       "scroll",
       () => {
-        // Focusing a book past the edge can nudge the page sideways; undo that.
-        if (scrollX) scrollTo({ left: 0, top: scrollY, behavior: "instant" });
         if (!calm && visible) spin += Math.max(-60, Math.min(60, scrollY - scroll)) * 0.00012;
         scroll = scrollY;
       },
@@ -330,7 +329,7 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="home" data-nav="home" className="relative h-[100svh] min-h-[620px]" aria-label="Introduction">
+    <section id="home" data-nav="home" className="relative h-[100svh] min-h-[620px] [overflow-x:clip]" aria-label="Introduction">
       <div ref={stage} className="orbit absolute inset-0 z-10">
         {projects.map((p) => (
           <div key={p.id} className="contents">
