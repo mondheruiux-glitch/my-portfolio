@@ -20,11 +20,14 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#f4f1ea", width: "device-width", initialScale: 1, minimumScale: 1 };
 
 /**
- * The host lets browsers keep the page for a day. After an update, a kept page asks for files that are gone
- * and stays blank, so load a fresh page, at most once a minute.
+ * The host lets browsers keep the page for a day. Load a fresh page, at most once a minute, when a kept page is
+ * older than the one on the server or asks for files that are gone.
  */
-const recover = `addEventListener("error",function(e){var t=e.target;if(!t||!/^(SCRIPT|LINK)$/.test(t.tagName))return;
-try{var n=Date.now();if(n-(+sessionStorage.getItem("fresh")||0)<6e4)return;sessionStorage.setItem("fresh",n);location.reload()}catch(_){}},true)`;
+const recover = `(function(){function fresh(){try{var n=Date.now();if(n-(+sessionStorage.getItem("fresh")||0)<6e4)return;
+sessionStorage.setItem("fresh",n);location.reload()}catch(_){}}
+addEventListener("error",function(e){var t=e.target;if(t&&/^(SCRIPT|LINK)$/.test(t.tagName))fresh()},true);
+fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(function(r){var m=Date.parse(r.headers.get("last-modified"));
+if(r.ok&&m-Date.parse(document.lastModified)>1500)fresh()}).catch(function(){})})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

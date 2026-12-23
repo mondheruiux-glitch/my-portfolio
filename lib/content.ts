@@ -4,7 +4,7 @@ export const site = {
   phone: "+216 21 062 000",
   linkedin: "https://www.linkedin.com/in/mondher-hentati/",
   /** Exported from the Google Doc 1eN3zRXoq6qSvg2sDPqnA57DwFedpIRr6-bdpGiGu_v4. Export it again after editing the doc. */
-  cv: "/Mondher-Hentati-CV.pdf",
+  cv: `/Mondher-Hentati-CV.pdf?v=${process.env.NEXT_PUBLIC_CV_VERSION}`,
   /** Paste the full Calendly event link here to show a "Book a call" button. */
   calendly: null as string | null,
 };

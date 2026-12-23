@@ -347,7 +347,7 @@
 }
 
 /* ---------- featured panels stack as you scroll ---------- */
-@media (min-width: 1024px) and (min-height: 750px), (min-width: 1280px) and (min-height: 700px) {
+@media (min-width: 1024px) and (min-height: 850px), (min-width: 1280px) and (min-height: 760px) {
   .stack-panel {
     position: sticky;
     top: calc(88px + var(--n) * 10px);

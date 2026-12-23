@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils";
 type Panel = {
   id: string;
   headline: string;
+  /** What was wrong before, from the case study. */
+  problem: string;
   bg: string;
   fg: string;
   button: string;
@@ -23,7 +25,8 @@ type Panel = {
 const panels: Panel[] = [
   {
     id: "rightgive",
-    headline: "Making RightGive as trustworthy as the causes it supports",
+    headline: "Donors see every cost before they pay",
+    problem: "The card fee was missing from the payment summary, and donors met an account pop-up before they could pay.",
     bg: "#D7DF58",
     fg: "#06382B",
     button: "#06382B",
@@ -33,7 +36,8 @@ const panels: Panel[] = [
   },
   {
     id: "ic-streaming",
-    headline: "Making Islam Channel easier to browse, pray and give",
+    headline: "Live TV, prayer times and giving, easy to find",
+    problem: "Viewers had to answer a location question to see prayer times, and giving opened a different website.",
     bg: "#FFC800",
     fg: "#131015",
     button: "#131015",
@@ -43,7 +47,8 @@ const panels: Panel[] = [
   },
   {
     id: "takaful-web",
-    headline: "Making shared home cover easy to understand",
+    headline: "Shared home cover, explained in plain words",
+    problem: "Members landed on ledgers and charts made for staff, so the idea of a shared pool was hard to follow.",
     bg: "#00C685",
     fg: "#0A1A14",
     button: "#0A1A14",
@@ -54,6 +59,7 @@ const panels: Panel[] = [
   {
     id: "takaful-dashboard",
     headline: "A dashboard that shows staff what to do next",
+    problem: "Staff opened on charts, not on their work, and approved claims could get stuck before they were paid.",
     bg: "#0A1A14",
     fg: "#F2FBF7",
     button: "#00C685",
@@ -62,7 +68,8 @@ const panels: Panel[] = [
   },
   {
     id: "ic-mobile",
-    headline: "Islam Channel, designed for the phone in your hand",
+    headline: "The next prayer, the moment you open the app",
+    problem: "On a phone, the next prayer was not on the first screen, and giving opened a different website.",
     bg: "#2A2430",
     fg: "#FFFFFF",
     button: "#FFC800",
@@ -107,22 +114,26 @@ function FeaturedPanel({ panel, n, progress }: { panel: Panel; n: number; progre
       style={{ background: panel.bg, color: panel.fg, "--n": n, "--sink": n === last ? 1 : sink } as MotionStyle}
     >
       <div className="flex flex-col p-7 sm:p-10 lg:p-12">
-        <p className="font-medium">{project.title}</p>
+        <p className="flex flex-wrap gap-x-2.5 text-[15px]">
+          <span className="font-semibold">{project.title}</span>
+          <span>{project.kind}</span>
+        </p>
         <Words
           as="h3"
           step={0.035}
           text={panel.headline}
-          className="mt-4 text-[clamp(1.875rem,3.1vw,3rem)] font-medium leading-[1.04] tracking-[-0.035em]"
+          className="mt-4 text-balance text-[clamp(1.875rem,3.1vw,3rem)] font-medium leading-[1.04] tracking-[-0.035em]"
         />
-        <div className="mt-8 lg:mt-auto lg:pt-10">
-          <p className="text-sm">What I improved</p>
-          <ul className="mt-4 grid gap-5 sm:max-lg:grid-cols-2 xl:grid-cols-2 xl:gap-6">
+        <p className="mt-5 max-w-[46ch] text-pretty text-base leading-relaxed xl:text-[17px]">{panel.problem}</p>
+        <div className="mt-8 lg:mt-auto lg:pt-8">
+          <h4 className="text-[15px] font-semibold">What I changed</h4>
+          <ul className="mt-3">
             {project.results.map((r, i) => (
-              <Improvement key={r.title} {...r} delay={0.2 + i * 0.25} />
+              <Improvement key={r.title} row {...r} delay={0.2 + i * 0.25} />
             ))}
           </ul>
         </div>
-        <div className="mt-8 flex flex-wrap gap-2.5">
+        <div className="mt-6 flex flex-wrap gap-2.5">
           {project.links.map((l, i) => (
             <a
               key={l.href}

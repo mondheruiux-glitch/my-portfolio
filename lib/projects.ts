@@ -45,8 +45,8 @@ export const projects: Project[] = [
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { title: "Simple words first", text: "Members read how the shared money pool works before they see any charts." },
-      { title: "The right price", text: "A shared payment link now shows the same price as the quote." },
+      { title: "Plain words first", text: "Members learn how the shared pool works before they see any charts." },
+      { title: "The price you were quoted", text: "The payment link shows the same price as the quote." },
     ],
     links: [
       { label: "Read case study", href: "https://takaful-web-and-get-quote.wasmer.app/case-study/" },
@@ -72,8 +72,8 @@ export const projects: Project[] = [
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { title: "Only your own work", text: "Claim handlers see the claims waiting for them, not everyone’s." },
-      { title: "Safer big payments", text: "Payouts over £10,000 now need two different people." },
+      { title: "Your tasks first", text: "Claim handlers see the claims waiting for them, not everyone’s." },
+      { title: "Safer large payouts", text: "Anything over £10,000 needs approval from two people." },
     ],
     links: [
       { label: "Read case study", href: "https://takaful-dashboard.wasmer.app/case-study/" },
@@ -99,8 +99,8 @@ export const projects: Project[] = [
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { title: "Prayer times right away", text: "You see them as soon as you arrive. The old site asked for your location first." },
-      { title: "Quicker sign-up", text: "There is less to fill in before you can start." },
+      { title: "Prayer times on arrival", text: "Today’s times show straight away, with no location question first." },
+      { title: "Giving on the same site", text: "Viewers can choose a cause and an amount without leaving." },
     ],
     links: [
       { label: "Read case study", href: "https://ic-streaming.wasmer.app/case-study/" },
@@ -126,8 +126,8 @@ export const projects: Project[] = [
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { title: "Prayer times right away", text: "The next prayer is at the top of the home screen." },
-      { title: "Easier for blind users", text: "Screen readers can now read out every button on the home screen." },
+      { title: "Next prayer up front", text: "It sits at the top of the home screen." },
+      { title: "Clear for blind users", text: "Every button on the home screen can be read aloud." },
     ],
     links: [
       { label: "Read case study", href: "https://ic-streaming-mobile-app.wasmer.app/case-study/" },
@@ -153,8 +153,8 @@ export const projects: Project[] = [
       { label: "Status", value: "Working prototype" },
     ],
     results: [
-      { title: "No account needed", text: "Donors can pay without a sign-up pop-up getting in the way." },
-      { title: "The full cost is clear", text: "The tip and the card fee are shown before you pay." },
+      { title: "Full cost up front", text: "The tip and the card fee appear before payment." },
+      { title: "No account needed", text: "Donors can pay without creating one." },
     ],
     links: [
       { label: "Read case study", href: "https://rightgive.wasmer.app/case-study/?v=a43bf8d" },

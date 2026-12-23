@@ -168,7 +168,7 @@ export function BookDialog({ id, from, onSelect, onClose }: Props) {
 
         {project.results.length > 0 && (
           <div className="mt-7 border-t border-border pt-5" style={{ "--i": 3 } as CSSProperties}>
-            <p className="text-sm text-muted-foreground">What I improved</p>
+            <p className="text-sm text-muted-foreground">What I changed</p>
             <ul className="mt-3.5 grid gap-5 sm:grid-cols-2 sm:gap-6">
               {project.results.map((r, i) => (
                 <Improvement key={r.title} {...r} delay={0.5 + i * 0.2} />
