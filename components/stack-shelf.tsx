@@ -16,7 +16,7 @@ export function StackShelf() {
     <section id="stack" data-nav="stack" className="wrap pt-28 sm:pt-40" aria-labelledby="stack-title">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
         <Words id="stack-title" className="section-title" text="My tools" />
-        <p className="max-w-[42ch] text-muted-foreground">The six tools behind my work, from the first idea to the live site. Pick a book to see how I use each one.</p>
+        <p className="max-w-[42ch] text-muted-foreground">The tools behind my work, from the first idea to the live site. Pick a book to see how I use each one.</p>
       </div>
 
       <ul ref={shelf} className="spine-shelf mt-14 flex flex-col gap-1 lg:h-[440px] lg:flex-row lg:items-end lg:gap-1.5">
@@ -49,7 +49,7 @@ export function StackShelf() {
                   active && "lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-20",
                 )}
                 style={
-                  { "--spine": `${[424, 408, 380, 432, 392, 416][i]}px` } as React.CSSProperties
+                  { "--spine": `${[424, 384, 412, 376, 432, 392, 416][i]}px` } as React.CSSProperties
                 }
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white lg:size-10">

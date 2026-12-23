@@ -77,7 +77,8 @@ export const services = [
 /** Spine colours are chosen so the text on them passes WCAG AA. */
 export const stack = [
   { name: "Figma", logo: "figma.svg", bg: "#1E1E1E", fg: "#FFFFFF", text: "Where most of my work happens: user flows, wireframes, design systems and clickable prototypes, shared with the team in one file." },
-  { name: "Claude Code", logo: "claude-code.svg", bg: "#D97757", fg: "#141414", text: "My AI partner. I make the design decisions, and Claude helps me turn them into working websites and apps, faster." },
+  { name: "Mobbin", logo: "mobbin.svg", bg: "#F9D66B", fg: "#141414", text: "For research. I study how real apps solve the same problem before I design my own." },
+  { name: "Claude Code", logo: "claude-code.svg", bg: "#D97757", fg: "#141414", text: "My AI partner. I make the design decisions, and Claude helps me turn them into working websites and apps, faster, with components from 21st.dev as a starting point." },
   { name: "Framer", logo: "framer.svg", bg: "#0B5CFF", fg: "#FFFFFF", text: "For interactive websites. I design the page and publish it from the same place, without getting stuck in code." },
   { name: "Photoshop & Illustrator", logo: "creative-cloud.svg", bg: "#FFD9D3", fg: "#5A0B0B", text: "For editing photos, polishing mockups and drawing icons and custom graphics." },
   { name: "Midjourney", logo: "midjourney.svg", bg: "#E4DCC8", fg: "#141414", text: "For moodboards. I test several visual directions early, before I choose one." },
