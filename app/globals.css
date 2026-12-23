@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-card: var(--chip);
+  --color-card-foreground: var(--ink);
+  --color-muted: #e9e4d8;
+  --color-muted-foreground: var(--mute);
+  --color-border: var(--line);
+  --color-ring: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--paper);
+  --color-accent: var(--orange);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-tight), var(--font-inter), system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  --paper: #f4f1ea;
+  --ink: #141414;
+  --mute: #625e56;
+  --line: rgb(20 20 20 / 0.14);
+  --chip: #fbfaf6;
+  --orange: #f94706;
+}
+
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    /* The orbit runs past the sides. Clipping it on the hero makes Chrome drop covers. */
+    overflow-x: hidden;
+    background: var(--paper);
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--orange);
+    color: var(--ink);
+  }
+}
+
+@utility section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition:
+    transform 0.35s var(--ease-spring),
+    background-color 0.25s;
+  &:hover {
+    transform: scale(1.04);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ---------- 3D book, adapted from the book library ----------
+   Set --w on any ancestor. Height and depth follow from it. */
+.b3d {
+  --h: calc(var(--w) * 1.327);
+  --d: calc(var(--w) * 0.085);
+  display: block;
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+.b3d .face {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  backface-visibility: hidden;
+}
+.b3d .front {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform-origin: 0 50%;
+  transform: translateZ(calc(var(--d) / 2)) rotateY(calc(var(--open, 0) * -158deg));
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+.b3d .cv {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 2px 5px 5px 2px;
+  background: var(--sp);
+  backface-visibility: hidden;
+}
+.b3d .cv img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.b3d .cv::before {
+  content: "";
+  position: absolute;
+  left: 3.2%;
+  top: 0;
+  bottom: 0;
+  width: 1.6%;
+  z-index: 1;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.22), rgb(0 0 0 / 0.05));
+}
+.b3d .cv::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.34) 48%, rgb(255 255 255 / 0.06) 54%, transparent 62%);
+  transform: translateX(var(--gx, 0%));
+  mix-blend-mode: soft-light;
+}
+.b3d .inside {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px 5px 5px 2px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  background: var(--end);
+  box-shadow: inset -12px 0 22px rgb(0 0 0 / 0.14);
+}
+.b3d .page {
+  width: calc(var(--w) * 0.965);
+  height: calc(var(--h) * 0.965);
+  margin: calc(var(--h) * -0.4825) 0 0 calc(var(--w) * -0.49);
+  transform: translateZ(calc(var(--d) / 2 - 1.5px));
+  overflow: hidden;
+  border-radius: 1px 3px 3px 1px;
+  background: #fbf8f1;
+}
+.b3d .page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 16px 0 20px -12px rgb(0 0 0 / 0.3);
+}
+.b3d .back {
+  width: var(--w);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+  background: var(--sp);
+  border-radius: 5px 2px 2px 5px;
+}
+.b3d .spine {
+  width: var(--d);
+  height: var(--h);
+  margin: calc(var(--h) / -2) 0 0 calc(var(--d) / -2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.12) 40%, rgb(0 0 0 / 0.2)),
+    var(--sp);
+  border-radius: 3px;
+}
+.b3d .edge {
+  width: var(--d);
+  height: calc(var(--h) - 6px);
+  margin: calc(var(--h) / -2 + 3px) 0 0 calc(var(--d) / -2);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px));
+  background: repeating-linear-gradient(90deg, #f6f1e4 0 1px, #e2dbca 1px 2px);
+}
+.b3d .top,
+.b3d .bot {
+  width: calc(var(--w) - 5px);
+  height: var(--d);
+  margin: calc(var(--d) / -2) 0 0 calc(var(--w) / -2 + 1px);
+  background: repeating-linear-gradient(0deg, #f6f1e4 0 1px, #e2dbca 1px 2px);
+}
+.b3d .top {
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2 - 3px));
+}
+.b3d .bot {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2 - 3px));
+}
+
+/* ---------- hero orbit ---------- */
+.orbit {
+  perspective: 1900px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.orbit-book {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.orbit-book:active {
+  cursor: grabbing;
+}
+.orbit-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  border-radius: 6px;
+  background: rgb(58 44 28 / 0.34);
+  filter: blur(16px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---------- shelf grid ---------- */
+.shelf-book {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1 / 1.327;
+  perspective: 1100px;
+}
+.shelf-book .b3d {
+  --w: 100cqw;
+  transition:
+    transform 0.6s var(--ease-out-expo),
+    --open 0.6s var(--ease-out-expo);
+}
+.shelf-book::before {
+  content: "";
+  position: absolute;
+  inset: 14% 4% -5% 8%;
+  border-radius: 8px;
+  background: rgb(58 44 28 / 0.32);
+  filter: blur(16px);
+}
+.shelf-item:is(:hover, :focus-visible) .b3d {
+  --open: 0.1;
+  transform: translateY(-4%) rotateY(-16deg) rotateX(4deg);
+}
+
+/* ---------- opened book ---------- */
+.book-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+.book-dialog::backdrop {
+  background: transparent;
+}
+.book-dialog .veil {
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.book-dialog[data-shown="true"] .veil {
+  opacity: 1;
+}
+.dialog-book {
+  --w: min(23vw, calc((100dvh - 220px) / 1.327), 350px);
+  left: calc(6vw + var(--w));
+  top: calc(50% - var(--w) * 0.6635);
+}
+.dialog-book .b3d {
+  transition: --open 0.95s cubic-bezier(0.5, 0, 0.15, 1);
+}
+.dialog-panel {
+  --pw: min(23vw, calc((100dvh - 220px) / 1.327), 350px);
+}
+.dialog-panel > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s var(--ease-out-expo),
+    transform 0.6s var(--ease-out-expo);
+}
+.book-dialog[data-shown="true"] .dialog-panel > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.15s + var(--i, 0) * 0.05s);
+}
+@media (min-width: 900px) {
+  .dialog-panel {
+    left: calc(12vw + var(--pw) * 2);
+  }
+}
+@media (max-width: 899px) {
+  .dialog-book {
+    --w: min(40vw, 25dvh);
+    left: 50%;
+    top: 76px;
+  }
+}
+
+/* ---------- featured panels stack as you scroll ---------- */
+@media (min-width: 1024px) and (min-height: 700px) {
+  .stack-panel {
+    position: sticky;
+    top: calc(88px + var(--n) * 10px);
+    min-height: min(76vh, 720px);
+  }
+}
+
+/* ---------- tool spines ---------- */
+.spine-row {
+  display: grid;
+  grid-template-rows: auto 0fr;
+  transition: grid-template-rows 0.45s var(--ease-out-expo);
+}
+.spine-row[data-on="true"] {
+  grid-template-rows: auto 1fr;
+}
+@media (min-width: 1024px) {
+  .spine {
+    flex: 1 1 0;
+    min-width: 0;
+    transition:
+      flex-grow 0.6s var(--ease-out-expo),
+      transform 0.5s var(--ease-out-expo);
+  }
+  .spine[data-on="true"] {
+    flex-grow: 5.2;
+    transform: translateY(-14px);
+  }
+  .spine:not([data-on="true"]):hover {
+    transform: translateY(-8px);
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
