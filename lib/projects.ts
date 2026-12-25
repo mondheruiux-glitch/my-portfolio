@@ -126,8 +126,8 @@ export const projects: Project[] = [
       { label: "Status", value: "Working prototype" },
     ],
     results: [
+      { title: "Live TV and shows", text: "See what is on now and next, and continue a show where you stopped." },
       { title: "Next prayer up front", text: "It sits at the top of the home screen." },
-      { title: "Clear for blind users", text: "Every button on the home screen can be read aloud." },
     ],
     links: [
       { label: "Read case study", href: "https://ic-streaming-mobile-app.wasmer.app/case-study/" },

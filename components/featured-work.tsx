@@ -68,8 +68,8 @@ const panels: Panel[] = [
   },
   {
     id: "ic-mobile",
-    headline: "A mobile experience made for daily use",
-    intro: "I designed the app around what people open it for, with the next prayer, live TV and giving close to hand.",
+    headline: "Live TV, shows and prayer times, all in one app",
+    intro: "I designed the Islam Channel app and enhanced its main features, live TV, shows and prayer times, so they are quick to reach and easy to follow.",
     bg: "#2A2430",
     fg: "#FFFFFF",
     button: "#FFC800",
