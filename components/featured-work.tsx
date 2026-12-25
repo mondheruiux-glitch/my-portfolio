@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 type Panel = {
   id: string;
   headline: string;
-  /** What was wrong before, from the case study. */
-  problem: string;
+  /** What I redesigned and how it helps people. */
+  intro: string;
   bg: string;
   fg: string;
   button: string;
@@ -25,8 +25,8 @@ type Panel = {
 const panels: Panel[] = [
   {
     id: "rightgive",
-    headline: "Donors see every cost before they pay",
-    problem: "The card fee was missing from the payment summary, and donors met an account pop-up before they could pay.",
+    headline: "A clearer, easier way to give",
+    intro: "I redesigned the donation journey to improve the user experience, with every cost shown up front and no account needed to pay.",
     bg: "#D7DF58",
     fg: "#06382B",
     button: "#06382B",
@@ -36,8 +36,8 @@ const panels: Panel[] = [
   },
   {
     id: "ic-streaming",
-    headline: "Live TV, prayer times and giving, easy to find",
-    problem: "Viewers had to answer a location question to see prayer times, and giving opened a different website.",
+    headline: "A streaming experience that is easy to explore",
+    intro: "I redesigned the website to improve the user experience, bringing live TV, prayer times and giving within easy reach.",
     bg: "#FFC800",
     fg: "#131015",
     button: "#131015",
@@ -47,8 +47,8 @@ const panels: Panel[] = [
   },
   {
     id: "takaful-web",
-    headline: "Shared home cover, explained in plain words",
-    problem: "Members landed on ledgers and charts made for staff, so the idea of a shared pool was hard to follow.",
+    headline: "Shared home cover made simple",
+    intro: "I redesigned the journey from quote to member portal, explaining the shared pool in plain words so it is easier to follow.",
     bg: "#00C685",
     fg: "#0A1A14",
     button: "#0A1A14",
@@ -58,8 +58,8 @@ const panels: Panel[] = [
   },
   {
     id: "takaful-dashboard",
-    headline: "A dashboard that shows staff what to do next",
-    problem: "Staff opened on charts, not on their work, and approved claims could get stuck before they were paid.",
+    headline: "Dashboards built around the next task",
+    intro: "I redesigned the staff dashboards to improve the daily workflow, so each role sees what needs doing and claims keep moving.",
     bg: "#0A1A14",
     fg: "#F2FBF7",
     button: "#00C685",
@@ -68,8 +68,8 @@ const panels: Panel[] = [
   },
   {
     id: "ic-mobile",
-    headline: "The next prayer, the moment you open the app",
-    problem: "On a phone, the next prayer was not on the first screen, and giving opened a different website.",
+    headline: "A mobile experience made for daily use",
+    intro: "I designed the app around what people open it for, with the next prayer, live TV and giving close to hand.",
     bg: "#2A2430",
     fg: "#FFFFFF",
     button: "#FFC800",
@@ -124,7 +124,7 @@ function FeaturedPanel({ panel, n, progress }: { panel: Panel; n: number; progre
           text={panel.headline}
           className="mt-4 text-balance text-[clamp(1.875rem,3.1vw,3rem)] font-medium leading-[1.04] tracking-[-0.035em]"
         />
-        <p className="mt-5 max-w-[46ch] text-pretty text-base leading-relaxed xl:text-[17px]">{panel.problem}</p>
+        <p className="mt-5 max-w-[46ch] text-pretty text-base leading-relaxed xl:text-[17px]">{panel.intro}</p>
         <div className="mt-8 lg:mt-auto lg:pt-8">
           <h4 className="text-[15px] font-semibold">What I changed</h4>
           <ul className="mt-3">
