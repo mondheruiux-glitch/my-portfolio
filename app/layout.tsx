@@ -6,7 +6,7 @@ const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", weight: 
 const tight = localFont({ src: "./fonts/inter-tight-latin-wght-normal.woff2", weight: "100 900", variable: "--font-tight" });
 
 const description =
-  "Senior UX/UI and product designer. Websites, mobile apps and dashboards, designed around the people who use them and built faster with Claude AI. See 13 projects and live prototypes.";
+  "Senior UX/UI and product designer. Websites, mobile apps and dashboards, designed around the people who use them and built faster with Claude AI. See 12 projects and live prototypes.";
 
 export const metadata: Metadata = {
   title: "Mondher Hentati, Senior UX/UI & Product Designer",

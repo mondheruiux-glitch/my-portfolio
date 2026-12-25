@@ -1,4 +1,4 @@
-"""Sets the titles on the 13 paintings in art/ and saves the book covers. Usage: npm run covers -- [id ...]"""
+"""Sets the titles on the 12 paintings in art/ and saves the book covers. Usage: npm run covers -- [id ...]"""
 import io
 import sys
 from multiprocessing import Pool
@@ -27,7 +27,6 @@ COVERS = {
     "hezli-app": dict(art=(1.2, 0.53, 118), title=["Hezli"], sub="Mobile app", color=INK, accent="#a8281a"),
     "hezli-dashboard": dict(art=(1.12, 0.5, 174), title=["Hezli"], sub="Dashboard", color="#f7cf5e", accent=CREAM),
     "hezli-website": dict(art=(1.08, 0.5, 202), title=["Hezli"], sub="Website", color=INK, accent="#c0331f"),
-    "sheelni": dict(art=(1.08, 0.505, 202), title=["Sheelni"], color=CREAM),
     "true-gaming": dict(art=(1.25, 0.49, 83), title=["True", "Gaming"], color=CREAM),
     "4wardly": dict(art=(1.08, 0.49, 202), title=["4Wardly"], color=NAVY),
     "with-claude": dict(art=(1.45, 0.5, -58)),

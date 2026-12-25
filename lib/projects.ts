@@ -250,23 +250,6 @@ export const projects: Project[] = [
     endpaper: "#EDB52E",
   },
   {
-    id: "sheelni",
-    title: "Sheelni",
-    kind: "Transport and logistics platform",
-    categories: ["Web", "Mobile"],
-    summary:
-      "Web and mobile design for a transport and logistics service, from setting a pickup point on the map to delivery.",
-    page: "Set a pickup point on the map, and go.",
-    image: "/work/sheelni.webp",
-    imageShape: "wide",
-    facts: [{ label: "Work", value: "Web design, mobile design" }],
-    results: [],
-    links: [],
-    note: "Only selected screens are shown. The full project is private to the client.",
-    spine: "#CA5F2C",
-    endpaper: "#173A6B",
-  },
-  {
     id: "true-gaming",
     title: "True Gaming",
     kind: "Gaming news app in Arabic",
